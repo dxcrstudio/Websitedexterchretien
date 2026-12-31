@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Votre site en relief</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;800&display=swap" rel="stylesheet">
+<style>
+:root{--c:#00f0ff;--m:#ff2bd6;--v:#8a5cff}*{box-sizing:border-box;margin:0}html{scroll-behavior:smooth}
+body{background:#05011a;color:#eaf6ff;font:16px/1.6 "Bricolage Grotesque",sans-serif;overflow-x:hidden}
+h1,h2,h3,.prix{font-family:"Bricolage Grotesque",sans-serif;line-height:1.15}
+canvas{position:fixed;inset:0;z-index:-1}
+section{max-width:1100px;margin:auto;padding:70px 20px}.off{display:none!important}
+#accueil{min-height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:30px;perspective:800px;position:relative}
+h1{font-size:clamp(2.6rem,10vw,7.5rem);font-weight:900;text-transform:uppercase;transform-style:preserve-3d;text-shadow:0 1px var(--c),0 3px var(--c),0 5px var(--v),0 8px var(--v),0 11px var(--m),0 14px var(--m),0 30px 50px #000}
+h1 span{display:block;animation:arrive 1.2s cubic-bezier(.2,1.5,.4,1) both}h1 span+span{animation-delay:.3s}
+@keyframes arrive{from{transform:translateZ(700px) rotateX(90deg);opacity:0}}
+h2{font-size:clamp(2rem,6vw,3.8rem);text-align:center;margin-bottom:30px;text-shadow:0 0 25px var(--c)}
+.btn{display:inline-block;border:2px solid var(--c);background:#00f0ff1a;color:#fff;padding:15px 30px;font:600 1rem "Bricolage Grotesque";text-decoration:none;cursor:pointer;box-shadow:0 0 20px var(--c),inset 0 0 20px #00f0ff66;transition:.2s}
+.btn:hover{background:var(--m);border-color:var(--m);box-shadow:0 0 45px var(--m);transform:scale(1.08)}
+.emo{position:absolute;left:calc(50% - 20px);top:calc(50% - 30px);font-size:2.8rem;opacity:0;pointer-events:none}
+.grille{display:grid;gap:26px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));perspective:1200px}
+.offre,form{background:linear-gradient(160deg,#1b0b52e6,#07021fe6);border:1px solid var(--c);box-shadow:0 0 30px #00f0ff44;border-radius:18px;padding:26px}
+.offre{display:flex;flex-direction:column;gap:14px;transform-style:preserve-3d;transition:transform .2s,opacity .7s}
+.offre>*{transform:translateZ(40px)}.offre.cache{opacity:0;transform:rotateY(90deg) translateY(80px)}
+.prix{font-size:2.8rem;color:var(--c);text-shadow:0 0 20px var(--c)}.offre .btn{margin-top:auto;padding:12px}
+form,fieldset{display:grid;gap:14px}fieldset{border:1px solid var(--m);border-radius:12px;padding:16px}legend{font-family:"Bricolage Grotesque";color:var(--c);padding:0 8px}
+input,select,textarea{width:100%;padding:12px;background:#0b0433;color:#fff;border:1px solid var(--v);border-radius:8px;font:inherit}
+input[type=checkbox]{width:auto}input[type=number]{width:80px}
+.total{font:900 1.7rem "Bricolage Grotesque";color:var(--c)}iframe{width:100%;height:70vh;border:2px solid var(--c);border-radius:14px;background:#fff}
+#retour{position:fixed;left:16px;bottom:16px;width:58px;height:58px;border-radius:50%;z-index:5;padding:0;font-size:1.6rem}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+body{background:#ffb703;color:#1d1147}
+h1,h2{text-shadow:0 2px #e85d04,0 4px #e85d04,0 6px #dc2f02,0 9px #dc2f02,0 18px 25px #0005;color:#fff}
+h1{font-size:clamp(2rem,6vw,4.5rem)}
+.offre,form{background:#fff;border:0;border-radius:24px;box-shadow:0 8px 0 #fb8500,0 16px 0 #d00000,0 34px 40px #0005}
+.btn,.btn:hover{background:#d00000;color:#fff;border:0;border-radius:14px;box-shadow:0 7px 0 #6a040f,0 14px 20px #0005}
+.btn:active{translate:0 6px}
+.prix{color:#d00000;text-shadow:0 3px 0 #ffb703;transform:translateZ(90px)}
+input,select,textarea{background:#fff6e0;color:#1d1147;border:2px solid #fb8500}
+fieldset{border-color:#fb8500}legend,.total{color:#d00000}
+#accueil{justify-content:flex-end;padding-bottom:70px}#accueil p{font-weight:800}
+#exemple a{color:#1d1147!important}
+.offre>*{transform:translateZ(14px)}.prix{transform:translateZ(22px);font-size:clamp(2rem,9vw,2.8rem);white-space:nowrap}
+.offre{min-width:0}
+#accueil>p,#tarifs>p:first-of-type{background:#fff;color:#1d1147;font-weight:800;padding:10px 18px;border-radius:16px;box-shadow:0 6px 0 #d00000;text-align:center;width:fit-content;max-width:100%;margin-inline:auto}
+#devis{padding-bottom:110px}#f{max-width:720px;margin:auto}
+.jauge{height:14px;background:#ffe8b0;border-radius:9px;overflow:hidden}.jauge i{display:block;height:100%;background:linear-gradient(90deg,#ffb703,#d00000);transition:width .4s}
+.q{display:grid;gap:18px;min-height:230px;align-content:center}.q h3{font-size:clamp(1.3rem,5vw,2rem)}
+.puces{display:flex;flex-wrap:wrap;gap:12px}
+.puce{font:800 1rem sans-serif;font-family:inherit;padding:13px 20px;border:2px solid #fb8500;border-radius:14px;background:#fff6e0;color:#1d1147;box-shadow:0 5px 0 #fb8500;cursor:pointer}
+.puce.on{background:#3a0ca3;border-color:#3a0ca3;color:#fff;translate:0 4px;box-shadow:0 1px 0 #1d1147}
+.recap{max-height:300px;overflow:auto;overflow-wrap:anywhere}
+dialog{margin:auto;width:min(520px,92vw);max-height:90vh;border:0;border-radius:24px;padding:0;color:#1d1147;box-shadow:0 10px 0 #d00000,0 30px 60px #0008}
+dialog::backdrop{background:#1d1147cc}#tarifs .btn{margin:8px}
+#upf ul{list-style:none;padding:0}
+</style></head><body>
+<section id="accueil"><h1><span>Sorti de l’écran</span></h1>
+<p>Un site qui se remarque, à partir de 49 €.</p><a class="btn" href="#tarifs">Découvrir les formules</a></section>
+<section id="tarifs"><h2>Les formules</h2><p style="text-align:center">Tarifs de lancement. 2 mises à jour offertes, puis 15 € l’une.</p><br><div class="grille" id="offres"></div>
+<p style="text-align:center;margin-top:36px"><a class="btn" href="#exemple">Voir un exemple</a> <button type="button" class="btn" id="ouvrir">Demander une mise à jour</button> <button type="button" class="btn" id="ouvrirabo">6 mises à jour par mois : 30 €</button></p></section>
+<section id="devis"><h2>Votre projet</h2><form id="f"></form></section>
+<section id="exemple" class="off"><h2>Exemple en ligne</h2><iframe src="https://oopbuylink.github.io/OopBuy-site/#home" title="Exemple OopBuy" loading="lazy"></iframe><p><a href="https://oopbuylink.github.io/OopBuy-site/#home" target="_blank" rel="noopener" style="color:var(--c)">Ouvrir en plein écran</a></p></section>
+<dialog id="abo"><form id="fa"><h3>Abonnement : 30 € par mois</h3>
+<p>Jusqu’à 6 petites mises à jour par mois (textes, photos, prix, horaires). Non reportées au mois suivant. Sans engagement : résiliable à tout moment.</p>
+<label>Lien de votre site<input type="url" name="Site" required></label><label>Nom<input name="Nom" required></label><label>E-mail<input type="email" name="E-mail" required></label>
+<div id="zoneabo"></div><p id="etatabo" role="status"></p><button type="button" class="puce" id="fermerabo">Fermer</button></form></dialog>
+<dialog id="up"><form method="dialog" id="upf"></form></dialog>
+<dialog id="boite"><form id="fm"><h3>Demander une mise à jour</h3>
+<p>15 € la mise à jour. Vos mises à jour offertes ou déjà payées sont déduites.</p>
+<label>Lien de votre site<input type="url" name="Site" placeholder="https://" required></label>
+<label>Modifications souhaitées<textarea name="Modifications" rows="4" required></textarea></label>
+<label>Nom<input name="Nom" required></label><label>E-mail<input type="email" name="E-mail" required></label>
+<label>Téléphone<input type="tel" name="Téléphone" required></label>
+<p id="etat" role="status"></p><div class="puces"><button type="button" class="puce" id="fermer">Fermer</button><button class="btn">Envoyer</button></div></form></dialog>
+<button class="btn off" id="retour" aria-label="Retour">←</button>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+// Colle ta clé Web3Forms entre les guillemets :
+const CLE="";
+// Ton "Client ID" PayPal (public). Ne mets jamais le "Secret" ici.
+const PAYPAL_ID="";
+// Identifiant du plan d'abonnement PayPal (commence par P-)
+const PAYPAL_PLAN="";
+const montant=()=>total().replace(/[^0-9,]/g,'').replace(',','.');
+// Ton numéro, format international, chiffres seuls (ex. 33612345678)
+const WHATSAPP="33658348986";
+const wa=(form,texte)=>{if(form.reportValidity())window.open('https://wa.me/'+WHATSAPP+'?text='+encodeURIComponent(texte),'_blank')};
+const boutonWa=(form,texte)=>{const b=document.createElement('button');b.type='button';b.className='puce';b.textContent='Transférer sur WhatsApp';b.onclick=()=>wa(form,texte());return b};
+const resume=()=>liste().map(Q=>{const k=Q.t.startsWith('Quelle formule')?'Formule':Q.t,v=A[k];return v&&v.length?k+' : '+[].concat(v).join(', '):''}).filter(Boolean).join('\n')+'\n'+total();
+const envoyer=message=>fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({access_key:CLE,subject:message.startsWith('DEMANDE')?'Demande de mise à jour':'Nouvelle commande de site',message})});
+const $=id=>document.getElementById(id),calme=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const F=[["Vitrine",49,54,10,"Mettez en avant votre commerce : produits, événements, réservations."],["Express",99,116,15,"Tout Vitrine, livré dans les plus brefs délais."],["E-com",124,155,20,"Tout Express, plus paiements, commandes avec adresse de livraison, ajout d’articles et parcours optimisé pour l’achat."],["Business clés en main",149,213,30,"Tout E-com, plus analyse du profil, 10 produits proposés avec estimation, calcul d’offre, accès fournisseur et tentative de négociation."]];
+const eur=n=>n.toLocaleString('fr-FR',{style:'currency',currency:'EUR'});
+F.forEach((f,i)=>$('offres').insertAdjacentHTML('beforeend',`<article class="offre"><h3>${f[0]}</h3><div class="prix">${f[1]} €</div><small>−${f[3]} % pendant le lancement, puis ${f[2]} €</small><p>${f[4]}</p><button class="btn" data-i="${i}">Choisir</button></article>`));
+// Questions : [titre, type, choix, obligatoire]  (t=texte, l=long, u=un choix, m=plusieurs, e=e-mail, n=téléphone)
+const q=(t,y='t',c,o)=>({t,y,c:c&&c.split('|'),o});
+const PAY='PayPal|Apple Pay|Google Pay|Virement|Paiement en 3 ou 4 fois|Paiement à la livraison|Paiement au retrait';
+const PLUS=[[["Couleur principale au choix",2.5],["Animations au maximum",3.5]],[],[],[["10 produits en plus",6.5],["E-mail et comptes TikTok, Facebook, Instagram",10],["Création d’une opération commerciale",5],["Système de fidélité",10]]];
+let A={},n=0,fini=false;
+const forme=()=>F.findIndex(f=>f[0]==A.Formule);
+function liste(){const i=forme(),l=[q('Quelle formule vous fait envie ?','u',F.map(f=>f[0]).join('|'),1)];if(i<0)return l;
+if(i<3||PLUS[i].length)l.push(q('Des options en plus ?','m',PLUS[i].map(o=>o[0]+' (+'+eur(o[1])+')').join('|')));
+if(i==3)l.push(q('Combien d’idées de vidéos promo ? (5 € l’une)','u','0|1|2|3|5|10'));
+l.push(q('Mises à jour en plus des 2 offertes ? (10 € l’une)','q'),
+q('Votre nom et prénom','t',0,1),q('Votre adresse e-mail','e',0,1),q('Votre numéro de téléphone','n'),q('Comment préférez-vous être contacté ?','u','E-mail|Appel|SMS|WhatsApp'),
+q('Le nom de votre commerce','t',0,1),q('Votre activité','u','Restauration|Beauté et bien-être|Artisanat|Boutique|Services|Autre'),q('Décrivez votre activité en quelques mots','l'),q('Votre adresse ou zone d’intervention'),q('Vos horaires d’ouverture'),
+q('Votre objectif principal','u','Me faire connaître|Recevoir des réservations|Vendre en ligne|Lancer une activité'),q('Qui sont vos clients ?'),
+q('Les pages souhaitées','m','Accueil|Produits ou carte|Réservation|Événements|Galerie photos|Avis clients|FAQ|Contact'),
+q('L’ambiance voulue','u','Chic|Coloré|Sobre|Chaleureux|Moderne|Je vous laisse choisir'),q('Vos couleurs préférées'),q('Des sites que vous aimez ?','l'),q('Qu’avez-vous déjà ?','m','Logo|Photos|Textes|Nom de domaine|Réseaux sociaux'),q('Date de mise en ligne souhaitée'));
+l.splice(l.findIndex(x=>x.t=='Qu’avez-vous déjà ?')+1,0,q('Envoyez-nous vos documents (logo, photos, textes)','d'));
+if(i>=2)l.push(q('Moyens de paiement en plus de la carte bancaire (2 € chacun)','m',PAY),q('Modes de remise des commandes','m','Livraison à domicile|Point relais|Retrait sur place|Produits numériques'),q('Combien d’articles au lancement ?','u','1 à 10|11 à 50|Plus de 50'),q('Zone de livraison et frais prévus'),q('Comment gérez-vous les retours ?','l'));
+if(i==3)['Avez-vous 18 ans ou plus ?|u|Oui|Non','Votre situation actuelle','Votre statut d’entreprise (ou à créer)','Temps disponible par semaine|u|Moins de 5 h|5 à 15 h|Plus de 15 h','Votre expérience en vente|u|Aucune|Un peu|Confirmée','Quel univers ou quelle niche ?','Pourquoi ce domaine ?|l','Un nom de marque en tête ?','Revenu mensuel visé','Profil de vos futurs acheteurs|l','Quel besoin comblez-vous ?|l','Des concurrents que vous connaissez ?','Des produits déjà en tête ?|l','Des produits à éviter ?','Prix de vente envisagé','Budget de départ pour le stock','Gestion des produits|u|Stock|Précommande|Livraison directe|À conseiller','Des fournisseurs déjà contactés ?','Qui prépare les commandes ?','À l’aise pour vous filmer ?|u|Oui|Non|Avec de l’aide','Budget publicité par mois'].forEach(s=>{const[t,y,...c]=s.split('|');l.push(q(t,y||'t',c.join('|')))});
+l.push(q('Une dernière précision ?','l'));return l}
+function total(){const i=forme();if(i<0)return '';let s=F[i][1];const o=A['Des options en plus ?']||[];PLUS[i].forEach(p=>{if(o.some(v=>v.startsWith(p[0])))s+=p[1]});
+for(const[k,v]of Object.entries(A)){if(k.startsWith('Combien d’idées'))s+=i==3?5*v:0;if(k.startsWith('Mises à jour'))s+=10*v;if(k.startsWith('Moyens de paiement en plus'))s+=i>=2?2*v.length:0}return 'Total : '+eur(s)}
+const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+const PLUSDE=[[],['Tout le forfait Vitrine','Livraison dans les plus brefs délais','Couleurs et animations incluses'],['Tout le forfait Express','Paiement en ligne','Commandes avec adresse de livraison','Ajout d’articles','Parcours optimisé pour l’achat'],['Tout le forfait E-com','Analyse de votre profil','10 produits proposés avec estimation','Calcul d’offre','Accès au fournisseur','Tentative de négociation des prix']];
+let venteProposee=false;
+function passer(j){const cur=liste()[n]?.t;A.Formule=F[j][0];delete A['Des options en plus ?'];const k=liste().findIndex(x=>x.t==cur);n=k<0?1:k;voirQ()}
+function proposer(j,titre){const f=$('upf');f.textContent='';const u=el('ul');PLUSDE[j].forEach(a=>u.append(el('li','','✅ '+a)));
+const oui=el('button','btn','Passer à '+F[j][0]),non=el('button','puce','Garder ma formule');oui.type=non.type='button';
+oui.onclick=()=>{$('up').close();passer(j)};non.onclick=()=>$('up').close();
+f.append(el('h3','',titre),u,el('p','total',F[j][1]+' € (+'+(F[j][1]-F[forme()][1])+' €)'),oui,non);$('up').showModal()}
+function voirQ(sens=1){const l=liste(),f=$('f');fini=n>=l.length;f.textContent='';
+const barre=el('div','jauge'),r=el('i');r.style.width=Math.min(100,n/l.length*100)+'%';barre.append(r);
+const boite=el('div','q');f.append(barre,el('small','',fini?'Récapitulatif':`Question ${n+1} sur ${l.length}`),boite);
+if(!fini){const Q=l[n];boite.append(el('h3','',Q.t));
+if(Q.c){const g=el('div','puces');Q.c.forEach(c=>{const b=el('button','puce',c);b.type='button';const sel=()=>Q.y=='m'?(A[Q.t]||[]).includes(c):A[Q.t]==c;b.classList.toggle('on',sel());
+b.onclick=()=>{if(Q.y=='m'){const v=A[Q.t]||[];A[Q.t]=v.includes(c)?v.filter(x=>x!=c):[...v,c];b.classList.toggle('on',sel());$('total').textContent=total()}else{if(Q.t.startsWith('Quelle formule')&&A.Formule!=c){delete A['Des options en plus ?'];A.Formule=c}else A[Q.t]=c;n++;voirQ();if(c=='Vendre en ligne'&&forme()<2&&!venteProposee){venteProposee=true;proposer(2,'La vente en ligne n’est pas incluse : passez à E-com')}}};g.append(b)});boite.append(g);
+if(Q.t=='Des options en plus ?'&&forme()<3){const j=forme()+1,b=el('button','btn','⭐ Passer à la version au-dessus : '+F[j][0]);b.type='button';b.onclick=()=>proposer(j,'Les avantages de '+F[j][0]);boite.append(b)}}
+else if(Q.y=='d'){const i=el('input');i.type='url';i.placeholder='Lien Drive ou WeTransfer (facultatif)';i.value=A[Q.t]||'';i.oninput=()=>A[Q.t]=i.value;boite.append(el('p','','Le plus simple : après avoir transféré votre commande, ajoutez vos fichiers avec le trombone 📎 dans la même conversation WhatsApp. Vous pouvez aussi coller un lien ci-dessous.'),i)}
+else if(Q.y=='q'){const i=el('input');i.type='number';i.min=0;i.step=1;i.value=A[Q.t]||0;i.oninput=()=>{A[Q.t]=String(Math.max(0,Math.floor(+i.value)||0));$('total').textContent=total()};boite.append(i,el('p','','Autant que vous voulez. Vous pourrez toujours en commander d’autres après la livraison, à 15 € l’une (10 € seulement si vous les prenez maintenant).'))}
+else{const i=el(Q.y=='l'?'textarea':'input');if(Q.y=='e')i.type='email';if(Q.y=='n')i.type='tel';if(Q.y=='l')i.rows=4;i.value=A[Q.t]||'';i.required=!!Q.o;i.placeholder=Q.o?'Votre réponse':'Facultatif';i.oninput=()=>A[Q.t]=i.value;boite.append(i)}}
+else{boite.append(el('h3','','Tout est bon ?'));const u=el('div','recap');for(const Q of l){const v=A[Q.t==l[0].t?'Formule':Q.t];if(v&&v.length)u.append(el('p','',Q.t+' : '+[].concat(v).join(', ')))}boite.append(u);
+const lab=el('label'),c=el('input');c.type='checkbox';c.required=true;lab.append(c,' J’accepte que ces informations servent à me recontacter.');boite.append(lab)}
+const t=el('p','total',total());t.id='total';const nav=el('div','puces');
+if(n){const b=el('button','puce','← Précédent');b.type='button';b.onclick=()=>{n--;voirQ(-1)};nav.append(b)}
+if(!fini&&(n||A.Formule))nav.append(el('button','btn',fini?'Envoyer ma demande':'Suivant'));
+const st=el('p');st.id='statut';st.setAttribute('role','status');
+if(fini){const b=boutonWa(f,()=>'Bonjour, voici ma commande :\n'+resume());b.className='btn';b.disabled=!WHATSAPP;nav.append(b);
+st.textContent=WHATSAPP?'WhatsApp s’ouvre avec votre récapitulatif : appuyez sur envoyer, puis joignez vos fichiers avec 📎. Nous vous transmettons ensuite le RIB pour le paiement par virement.':'La commande par WhatsApp n’est pas encore activée.'}
+f.append(t,nav,st);
+if(!calme)boite.animate([{transform:`perspective(800px) translateX(${sens*120}px) rotateY(${sens*70}deg)`,opacity:0},{transform:'none',opacity:1}],{duration:450,easing:'cubic-bezier(.2,1.3,.4,1)'})}
+$('offres').onclick=e=>{const i=e.target.dataset.i;if(i){if(A.Formule!=F[i][0])delete A['Des options en plus ?'];A.Formule=F[i][0];n=1;voirQ();$('devis').scrollIntoView()}};
+$('f').onsubmit=async e=>{e.preventDefault();if(!fini){n++;voirQ();return}
+if(PAYPAL_ID)return; // paiement obligatoire
+const texte=liste().map(Q=>{const k=Q.t.startsWith('Quelle formule')?'Formule':Q.t,v=A[k];return v&&v.length?k+' : '+[].concat(v).join(', '):''}).filter(Boolean).join('\n')+'\n'+total();
+const st=$('statut');if(!CLE){st.textContent='Envoi pas encore activé : votre demande n’a pas été transmise.';return}
+st.textContent='Envoi…';try{const r=await envoyer(texte);if(!r.ok)throw 0;A={};n=0;voirQ();$('statut').textContent='Demande envoyée, merci !'}catch{st.textContent='L’envoi a échoué. Réessayez dans un instant.'}};
+voirQ();
+// Paiement PayPal : la commande part seulement après encaissement
+function payer(f,nav,st){nav.querySelector('button.btn').remove();
+if(!CLE){st.textContent='Commande impossible pour le moment : aucun paiement n’est pris.';return}
+const zone=document.createElement('div');nav.after(zone);
+const boutons=()=>paypal.Buttons({
+onClick:(d,a)=>f.reportValidity()?a.resolve():a.reject(),
+createOrder:(d,a)=>a.order.create({purchase_units:[{description:'Site '+A.Formule,amount:{currency_code:'EUR',value:(+montant()).toFixed(2)}}]}),
+onApprove:async(d,a)=>{const p=await a.order.capture();if(p.status!='COMPLETED'){st.textContent='Paiement non finalisé.';return}
+const texte='PAYÉ '+montant()+' EUR, référence PayPal '+p.id+'\n'+resume();zone.remove();st.textContent='Paiement reçu, envoi de la commande…';
+try{const r=await envoyer(texte);if(!r.ok)throw 0;A={};n=0;voirQ();$('statut').textContent='Merci ! Paiement et commande reçus. Référence : '+p.id}
+catch{st.textContent='Paiement reçu, mais la commande n’est pas partie. Contactez-nous avec la référence '+p.id}},
+onError:()=>st.textContent='Le paiement a échoué. Réessayez.'}).render(zone);
+if(window.paypal)return boutons();
+const sc=document.createElement('script');sc.src='https://www.paypal.com/sdk/js?currency=EUR&client-id='+encodeURIComponent(PAYPAL_ID);sc.onload=boutons;sc.onerror=()=>st.textContent='PayPal ne répond pas. Rechargez la page.';document.head.append(sc)}
+// Abonnement mensuel
+let aboPret=false;$('fa').onsubmit=e=>e.preventDefault();$('fermerabo').onclick=()=>$('abo').close();
+$('ouvrirabo').onclick=()=>{$('abo').showModal();const st=$('etatabo');
+if(!CLE||!PAYPAL_ID||!PAYPAL_PLAN){st.textContent='Abonnement pas encore disponible.';return}
+if(aboPret)return;aboPret=true;
+const sc=document.createElement('script');sc.src='https://www.paypal.com/sdk/js?vault=true&intent=subscription&client-id='+encodeURIComponent(PAYPAL_ID);sc.dataset.namespace='paypalAbo';
+sc.onerror=()=>{aboPret=false;st.textContent='PayPal ne répond pas. Réessayez.'};
+sc.onload=()=>paypalAbo.Buttons({onClick:(d,a)=>$('fa').reportValidity()?a.resolve():a.reject(),
+createSubscription:(d,a)=>a.subscription.create({plan_id:PAYPAL_PLAN}),
+onApprove:async d=>{const texte='NOUVEL ABONNEMENT 30 EUR/mois, référence '+d.subscriptionID+'\n'+[...new FormData($('fa'))].map(([k,v])=>k+' : '+v).join('\n');$('zoneabo').hidden=true;
+try{const r=await envoyer(texte);if(!r.ok)throw 0;st.textContent='Merci, votre abonnement est enregistré.'}catch{st.textContent='Abonnement pris. Contactez-nous avec la référence '+d.subscriptionID}}}).render('#zoneabo');
+document.head.append(sc)};
+if(!PAYPAL_PLAN)$('ouvrirabo').classList.add('off');
+// Demande de mise à jour
+$('ouvrir').onclick=()=>{$('etat').textContent='';$('boite').showModal()};$('fermer').onclick=()=>$('boite').close();
+$('fm').onsubmit=async e=>{e.preventDefault();const st=$('etat');
+if(!CLE){st.textContent='Envoi pas encore activé : votre demande n’a pas été transmise.';return}
+st.textContent='Envoi…';try{const r=await envoyer('DEMANDE DE MISE À JOUR\n'+[...new FormData(e.target)].map(([k,v])=>k+' : '+v).join('\n'));if(!r.ok)throw 0;e.target.reset();st.textContent='Demande envoyée, merci !'}catch{st.textContent='L’envoi a échoué. Réessayez dans un instant.'}};
+$('fm').querySelector('button.btn').remove();$('fm').onsubmit=e=>e.preventDefault();
+if(WHATSAPP)$('fm').querySelector('.puces').append(boutonWa($('fm'),()=>'DEMANDE DE MISE À JOUR\n'+[...new FormData($('fm'))].map(([k,v])=>k+' : '+v).join('\n')));
+// Pages et flèche retour
+const vueEx=()=>location.hash=='#exemple',voir=()=>$('retour').classList.toggle('off',!vueEx()&&scrollY<innerHeight*.6);
+function page(e){['accueil','tarifs','devis','exemple'].forEach(id=>$(id).classList.toggle('off',(id=='exemple')!=vueEx()));
+if(vueEx())scrollTo(0,0);else if(e&&e.oldURL.includes('#exemple'))$('tarifs').scrollIntoView({behavior:'instant'});voir()}
+$('retour').onclick=()=>{if(vueEx())location.hash='#tarifs';else scrollTo({top:0,behavior:'smooth'})};
+addEventListener('hashchange',page);addEventListener('scroll',voir);page();
+// Cartes 3D
+document.querySelectorAll('.offre').forEach(c=>{
+if(calme)return;c.classList.add('cache');new IntersectionObserver((l,o)=>{if(l[0].isIntersecting){c.classList.remove('cache');o.disconnect()}}).observe(c);
+c.onpointermove=e=>{const b=c.getBoundingClientRect();c.style.transform=`rotateY(${((e.clientX-b.left)/b.width-.5)*28}deg) rotateX(${(.5-(e.clientY-b.top)/b.height)*28}deg)`};c.onpointerleave=()=>c.style.transform=''});
+// Explosion unique d'emojis
+if(!calme)['🚀','💎','⚡','🛸','🤖','🔥','🪐','✨','💸','🛒'].forEach((t,i,l)=>{const m=document.createElement('span');m.className='emo';m.textContent=t;$('accueil').append(m);const a=i/l.length*6.283;
+m.animate([{transform:'scale(0)',opacity:0},{opacity:1,offset:.15},{transform:`translate(${Math.cos(a)*480}px,${Math.sin(a)*380}px) scale(1.7) rotate(360deg)`,opacity:0}],{duration:2000,delay:700,fill:'both',easing:'cubic-bezier(.15,.7,.3,1)'}).onfinish=()=>m.remove()});
+// Décor 3D : objets pleins, lumière et ombres
+if(window.THREE)try{
+const T=THREE,R=new T.WebGLRenderer({antialias:true,alpha:true});R.setPixelRatio(Math.min(devicePixelRatio,1.5));R.shadowMap.enabled=true;document.body.append(R.domElement);
+const S=new T.Scene(),C=new T.PerspectiveCamera(65,1,.1,300);
+S.add(new T.HemisphereLight(0xffffff,0xb45309,.75));const L=new T.DirectionalLight(0xffffff,.7);L.position.set(12,20,18);L.castShadow=true;
+Object.assign(L.shadow.camera,{left:-30,right:30,top:30,bottom:-30});L.shadow.mapSize.set(1024,1024);S.add(L);
+const mur=new T.Mesh(new T.PlaneGeometry(300,200),new T.ShadowMaterial({opacity:.22}));mur.position.z=-9;mur.receiveShadow=true;S.add(mur);
+const mat=c=>new T.MeshStandardMaterial({color:c,roughness:.35,metalness:.15});
+const piece=(g,c,x=0,y=0,z=0,parent=S)=>{const m=new T.Mesh(g,mat(c));m.position.set(x,y,z);m.castShadow=true;parent.add(m);return m};
+// Mots géants en blocs, lus depuis un canvas
+const cv=document.createElement('canvas');cv.width=44;cv.height=26;const x=cv.getContext('2d');
+x.font='900 13px Arial';x.textAlign='center';x.fillText('VOTRE',22,11);x.fillText('SITE',22,24);
+const d=x.getImageData(0,0,44,26).data,cube=new T.BoxGeometry(.42,.42,1.6),blocs=[],coul=[mat(0xd00000),mat(0x3a0ca3)];
+const mots=new T.Group();S.add(mots);
+for(let j=0;j<26;j++)for(let i=0;i<44;i++)if(d[(j*44+i)*4+3]>110){const m=new T.Mesh(cube,coul[j<13?0:1]);m.castShadow=true;
+m.userData={fin:new T.Vector3((i-22)*.45,(13-j)*.45,0),dep:new T.Vector3((Math.random()-.5)*60,(Math.random()-.5)*40,15+Math.random()*30),r:Math.random()*8};mots.add(m);blocs.push(m)}
+// Un seul rond, en même temps que les emojis
+const rond=piece(new T.TorusGeometry(2,.35,16,80),0xffffff);rond.material.transparent=true;
+// Objets volants qui foncent vers l'écran
+const formes=[new T.BoxGeometry(2,2,2),new T.SphereGeometry(1.2,24,24),new T.TorusGeometry(1.1,.45,16,40),new T.ConeGeometry(1.1,2.2,32),new T.CylinderGeometry(1.3,1.3,.35,32)],tons=[0xd00000,0x3a0ca3,0x06d6a0,0xff5d8f,0xffffff];
+const vol=Array.from({length:34},(_,i)=>{const s=i%2?1:-1,m=piece(formes[i%5],tons[(i*3)%5],s*(8+Math.random()*12),Math.random()*22-11);m.userData.z=Math.random()*60;return m});
+let mx=0,my=0;addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5});
+let recul=24;const taille=()=>{R.setSize(innerWidth,innerHeight);C.aspect=innerWidth/innerHeight;C.updateProjectionMatrix();recul=Math.max(22,18/C.aspect+4)};addEventListener('resize',taille);taille();
+const debut=performance.now();
+(function boucle(now){const t=calme?9:(now-debut)/1000,p=Math.min(1,scrollY/innerHeight);
+blocs.forEach((m,i)=>{const u=m.userData,k=Math.min(1,Math.max(0,(t-i*.002)/1.6)),e=1-Math.pow(1-k,4);
+m.position.lerpVectors(u.dep,u.fin,e);m.position.z+=Math.sin(t*3+u.fin.x*.6)*.7*e+p*u.r*5;m.rotation.set((1-e)*u.r+p*u.r,(1-e)*u.r,0)});
+mots.position.y=3;mots.rotation.y=Math.sin(t*.6)*.35+mx*.9;mots.rotation.x=my*.5;
+const k=Math.min(1,Math.max(0,(t-.7)/2));rond.scale.setScalar(.1+k*9);rond.material.opacity=1-k;rond.visible=k>0&&k<1;
+vol.forEach((m,i)=>{m.position.z=(m.userData.z+t*9)%60-42;m.rotation.x=t*(.5+i%4*.3);m.rotation.y=t*.8});
+C.position.set(mx*12,-my*8,recul);C.lookAt(0,0,0);R.render(S,C);if(!calme)requestAnimationFrame(boucle)})(debut);
+}catch(err){console.warn('3D indisponible',err)}
+</script></body></html>
